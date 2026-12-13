@@ -1,0 +1,11 @@
+title: "朱阑春尽双姝泪"
+description: "北宋宣和末年至靖康之变的历史小说——四卷二十二回，简体正文、繁体一键切换。"
+author: "俞小明"
+lang: zh-CN
+# 若部署到 https://用户名.github.io/仓库名/ ，把 baseurl 改成 "/仓库名"；部署到根目录保持空
+baseurl: ""
+url: ""
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude: [README.md]
