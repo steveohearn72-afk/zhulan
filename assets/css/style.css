@@ -1,0 +1,188 @@
+/* ============================================================
+   朱阑春尽双姝泪 · Jekyll 博客主题
+   胭脂暗红 + 描金 + 宣纸质感，响应式书页阅读
+   ============================================================ */
+:root{
+  --bg:#f4ecdb;           /* 宣纸底 */
+  --bg2:#efe4cd;
+  --paper:#fbf6ea;
+  --ink:#2b2119;
+  --ink2:#5a4636;
+  --ink3:#8a7561;
+  --blood:#8e1b24;        /* 胭脂 */
+  --blood-d:#6a1219;
+  --gold:#a67c2e;         /* 描金 */
+  --gold-l:#d8b86a;
+  --line:rgba(138,90,18,.28);
+  --shadow:0 10px 40px rgba(74,48,24,.12);
+  --radius:10px;
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--serif);color:var(--ink);line-height:1.9;
+  background:
+    radial-gradient(circle at 12% 8%,rgba(166,124,46,.06),transparent 32%),
+    radial-gradient(circle at 88% 92%,rgba(142,27,36,.05),transparent 32%),
+    repeating-linear-gradient(0deg,rgba(138,90,18,.02) 0 1px,transparent 1px 4px),
+    var(--bg);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s,color .3s;
+}
+body.lang-hant{ --serif:"MingLiU","PMingLiU","Noto Serif TC","Source Han Serif TC",serif; }
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:840px;margin:0 auto;padding:0 20px}
+
+/* ---------- 页眉 ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,rgba(244,236,219,.97),rgba(244,236,219,.9));
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-seal{
+  width:38px;height:38px;flex:none;display:grid;place-items:center;
+  background:var(--blood);color:#f7e8c8;font-size:20px;border-radius:6px;
+  box-shadow:inset 0 0 0 2px rgba(216,184,106,.55),0 3px 10px rgba(142,27,36,.3);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text b{font-size:16px;color:var(--blood-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text i{font-size:10px;color:var(--ink3);font-style:normal;letter-spacing:1px}
+.site-nav{display:flex;align-items:center;gap:4px;font-family:var(--sans);font-size:13px;flex:none}
+.site-nav a{padding:6px 10px;color:var(--ink2);border-radius:6px;white-space:nowrap}
+.site-nav a:hover{background:rgba(166,124,46,.12);color:var(--blood)}
+.lang-toggle{
+  margin-left:6px;padding:5px 12px;cursor:pointer;font-family:var(--serif);font-size:14px;
+  color:var(--blood-d);background:transparent;border:1px solid var(--gold);border-radius:20px;
+  transition:.2s;
+}
+.lang-toggle:hover{background:var(--blood);color:#fff;border-color:var(--blood)}
+
+/* ---------- 首页 Hero ---------- */
+.hero{margin:26px 0 10px}
+.hero-inner{
+  display:flex;gap:30px;align-items:center;padding:34px;
+  background:linear-gradient(135deg,rgba(251,246,234,.9),rgba(239,228,205,.85));
+  border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.hero-inner::before{
+  content:"朱";position:absolute;right:-10px;bottom:-40px;font-size:220px;color:rgba(142,27,36,.05);
+  font-weight:900;line-height:1;pointer-events:none;
+}
+.hero-cover{width:180px;flex:none;border-radius:8px;box-shadow:0 8px 24px rgba(74,48,24,.25);border:3px solid var(--paper)}
+.hero-text{position:relative;z-index:1}
+.hero-title{font-size:36px;margin:0 0 6px;color:var(--blood-d);letter-spacing:3px}
+.hero-sub{font-size:14px;color:var(--gold);margin:0 0 16px;letter-spacing:1px}
+.hero-desc{font-size:15px;color:var(--ink2);margin:0 0 20px;max-width:46ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 22px;border:1px solid var(--gold);border-radius:24px;font-family:var(--sans);font-size:14px;color:var(--gold);transition:.2s}
+.btn:hover{background:rgba(166,124,46,.12)}
+.btn.primary{background:var(--blood);border-color:var(--blood);color:#fff5e2}
+.btn.primary:hover{background:var(--blood-d)}
+
+/* ---------- 目录 ---------- */
+.catalog{margin:34px 0}
+.catalog-title{font-size:22px;color:var(--blood-d);border-bottom:2px solid var(--gold);padding-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.catalog-progress{font-size:12px;color:var(--ink3);font-family:var(--sans);font-weight:400}
+.volume{margin:14px 0;border:1px solid var(--line);border-radius:var(--radius);background:rgba(251,246,234,.6);overflow:hidden}
+.volume-head{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(90deg,rgba(142,27,36,.08),transparent)}
+.volume-head::-webkit-details-marker{display:none}
+.volume-head::before{content:"▸";color:var(--gold);transition:transform .2s;font-size:12px}
+.volume[open] .volume-head::before{transform:rotate(90deg)}
+.vol-no{font-size:13px;color:#fff;background:var(--blood);padding:2px 10px;border-radius:4px;letter-spacing:1px;flex:none}
+.vol-name{font-size:16px;color:var(--ink);font-weight:700;flex:1}
+.vol-count{font-size:12px;color:var(--ink3);font-family:var(--sans);flex:none}
+.chapter-list{list-style:none;margin:0;padding:4px 0 10px}
+.chapter-list li{margin:0}
+.chapter-list a{display:flex;gap:14px;padding:9px 20px 9px 34px;transition:.15s;border-left:3px solid transparent}
+.chapter-list a:hover{background:rgba(166,124,46,.1);border-left-color:var(--gold)}
+.ch-num{font-size:13px;color:var(--gold);flex:none;font-family:var(--sans)}
+.ch-title{font-size:15px;color:var(--ink2)}
+.page-nav{display:flex;gap:14px;justify-content:center;margin:30px 0;font-family:var(--sans);font-size:14px}
+.page-nav a{color:var(--blood);border-bottom:1px solid var(--line);padding-bottom:2px}
+
+/* ---------- 正文阅读页 ---------- */
+.reader{margin:26px 0 40px}
+.reader-head{margin-bottom:22px}
+.reader-volume{font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+.reader-title{font-size:27px;color:var(--blood-d);line-height:1.5;margin:0 0 14px;letter-spacing:1px}
+.reader-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12px;color:var(--ink3)}
+.back-catalog{color:var(--gold)}
+.back-catalog:hover{color:var(--blood)}
+.progress{height:3px;background:rgba(166,124,46,.15);border-radius:3px;margin-top:10px;overflow:hidden}
+.progress-fill{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--blood));border-radius:3px;transition:width .4s}
+.prose-wrap{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:38px 44px;box-shadow:var(--shadow);position:relative;
+  background-image:repeating-linear-gradient(0deg,transparent 0 32px,rgba(138,90,18,.05) 32px 33px);
+}
+.prose-wrap.mood-snow::before{
+  content:"❄";position:absolute;top:-14px;right:20px;font-size:22px;color:var(--gold-l);opacity:.6;
+}
+.prose-wrap p{margin:0 0 1.35em;font-size:17px;line-height:2.05;text-indent:2em;color:var(--ink);text-align:justify}
+.prose-wrap p:last-child{margin-bottom:0}
+/* 章节导航 */
+.chapter-nav{display:flex;justify-content:space-between;gap:14px;margin-top:26px;font-family:var(--sans)}
+.chap-btn{flex:1;display:flex;align-items:center;gap:8px;padding:14px 16px;background:rgba(251,246,234,.7);border:1px solid var(--line);border-radius:8px;transition:.2s;min-width:0}
+.chap-btn:hover{border-color:var(--gold);background:rgba(166,124,46,.08)}
+.chap-btn.next{justify-content:flex-end;text-align:right}
+.chap-btn.placeholder{visibility:hidden}
+.chap-arrow{font-size:22px;color:var(--gold);line-height:1}
+.chap-dir{font-size:12px;color:var(--gold);flex:none}
+.chap-name{font-family:var(--serif);font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 简单页（关于/术语） ---------- */
+.simple-page{margin:30px 0 44px}
+.simple-head{text-align:center;margin-bottom:26px}
+.simple-head h1{font-size:28px;color:var(--blood-d);margin:0}
+.simple-rule{width:80px;height:2px;background:var(--gold);margin:14px auto 0}
+.page-content{line-height:1.95}
+.page-content h2{font-size:20px;color:var(--blood-d);border-left:4px solid var(--gold);padding-left:12px;margin:28px 0 12px}
+.page-content h3{font-size:16px;color:var(--blood);margin:20px 0 6px}
+.page-content p,.page-content li{font-size:15px;color:var(--ink2)}
+.page-content blockquote{margin:0 0 16px;padding:10px 16px;border-left:3px solid var(--gold);background:rgba(166,124,46,.08);color:var(--ink3);font-size:14px}
+.page-content img{margin:10px 12px 10px 0;border:2px solid var(--paper);border-radius:6px;box-shadow:0 4px 14px rgba(74,48,24,.15)}
+
+/* ---------- 页脚 ---------- */
+.site-footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 20px;text-align:center;background:rgba(239,228,205,.5)}
+.footer-title{font-size:18px;color:var(--blood-d);margin:0 0 6px;letter-spacing:2px}
+.footer-meta{font-size:12px;color:var(--ink3);font-family:var(--sans);margin:0 0 12px}
+.footer-links{display:flex;gap:18px;justify-content:center;font-family:var(--sans);font-size:13px;margin:0}
+.footer-links a{color:var(--gold)}
+.footer-links a:hover{color:var(--blood)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:680px){
+  .wrap{padding:0 14px}
+  .header-inner{padding:9px 14px;gap:8px}
+  .brand-text b{font-size:14px}
+  .brand-text i{display:none}
+  .brand-seal{width:32px;height:32px;font-size:17px}
+  .site-nav{gap:0;font-size:12px}
+  .site-nav a{padding:5px 6px}
+  .site-nav a:nth-child(3){display:none}
+  .lang-toggle{margin-left:2px;padding:4px 10px}
+  .hero-inner{flex-direction:column;text-align:center;padding:24px 18px;gap:18px}
+  .hero-cover{width:130px}
+  .hero-title{font-size:28px}
+  .hero-desc{text-align:center}
+  .hero-actions{justify-content:center}
+  .catalog-title{font-size:19px}
+  .volume-head{padding:12px 14px}
+  .vol-name{font-size:14px}
+  .chapter-list a{padding:9px 14px 9px 26px}
+  .reader-title{font-size:22px}
+  .prose-wrap{padding:24px 20px}
+  .prose-wrap p{font-size:16px;line-height:1.95}
+  .chap-name{display:none}
+  .chap-btn{justify-content:center;padding:12px}
+  .chap-dir{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

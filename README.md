@@ -25,6 +25,8 @@ github-blog/
 
 ## 部署到 GitHub Pages（三步）
 
+> **保姆级逐字照抄版见同目录 `部署README.md`**，含 Git 登录令牌、baseurl 判断表、404 排查、命令速查，推荐直接照它操作。以下为精简版。
+
 ### 1. 建仓库并推送
 在 GitHub 新建一个仓库（例如 `zhulan-novel`），把本目录**全部内容**推送到 `main` 分支：
 

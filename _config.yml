@@ -3,9 +3,9 @@ description: "北宋宣和末年至靖康之变的历史小说——四卷二十
 author: "俞小明"
 lang: zh-CN
 # 若部署到 https://用户名.github.io/仓库名/ ，把 baseurl 改成 "/仓库名"；部署到根目录保持空
-baseurl: ""
+baseurl: "/zhulan"
 url: ""
 markdown: kramdown
 kramdown:
   input: GFM
-exclude: [README.md]
+exclude: [README.md, 部署README.md, .gitignore]

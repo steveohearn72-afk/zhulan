@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{% assign nav = site.data.book.nav %}
+{% assign chapters = "" | split: "," %}
+{% for v in nav %}{% for c in v.chapters %}{% assign chapters = chapters | push: c %}{% endfor %}{% endfor %}
+
+<article class="reader">
+  <div class="reader-head">
+    {% if page.num == 0 %}
+      <a class="back-catalog" href="{{ site.baseurl }}/#catalog">‹ <span data-hs="返回目录">返回目录</span></a>
+    {% else %}
+      <div class="reader-volume">{{ page.volume }}</div>
+      <h1 class="reader-title" data-hant-title="{{ page.hantkey }}">{{ page.title }}</h1>
+      <div class="reader-bar">
+        <a class="back-catalog" href="{{ site.baseurl }}/#catalog">‹ <span data-hs="返回目录">返回目录</span></a>
+        <span class="reader-count">第 {{ page.num }} / 22 回</span>
+      </div>
+      <div class="progress"><span class="progress-fill" id="readProgress" style="width:{{ page.num | times: 100 | divided_by: 22 }}%"></span></div>
+    {% endif %}
+  </div>
+
+  <div class="prose-wrap{% if page.mood == 'snow' %} mood-snow{% endif %}">
+    {{ content }}
+  </div>
+
+  {% unless page.num == 0 %}
+  {% assign cur_idx = -1 %}
+  {% for c in chapters %}{% if c.num == page.num %}{% assign cur_idx = forloop.index0 %}{% endif %}{% endfor %}
+  <nav class="chapter-nav">
+    {% if cur_idx > 0 %}
+      {% assign prev = chapters[cur_idx | minus: 1] %}
+      <a class="chap-btn prev" href="{{ site.baseurl }}/chapters/{{ prev.num | prepend: '00' | slice: -2, 2 }}.html">
+        <span class="chap-arrow">‹</span><span class="chap-dir" data-hs="上一回">上一回</span>
+        <span class="chap-name" data-hant-chap="{{ prev.num }}">{{ prev.title_hans }}</span>
+      </a>
+    {% else %}<span class="chap-btn placeholder"></span>{% endif %}
+    {% if cur_idx < chapters.size | minus: 1 %}
+      {% assign next = chapters[cur_idx | plus: 1] %}
+      <a class="chap-btn next" href="{{ site.baseurl }}/chapters/{{ next.num | prepend: '00' | slice: -2, 2 }}.html">
+        <span class="chap-name" data-hant-chap="{{ next.num }}">{{ next.title_hans }}</span>
+        <span class="chap-dir" data-hs="下一回">下一回</span><span class="chap-arrow">›</span>
+      </a>
+    {% else %}<span class="chap-btn placeholder"></span>{% endif %}
+  </nav>
+  {% endunless %}
+</article>
